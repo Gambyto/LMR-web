@@ -1,81 +1,450 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Favicon -->
-
-    <!-- Google Fonts -->
-    
-        <!-- Montserrat Font-->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-    
-    <!-- CSS -->
-    <link rel="stylesheet" href="normalize.css">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
-    <link rel="stylesheet" href="css.css">
-    
-    <!--JasvaScript-->
-
-    <title>Teatro LMR</title>
+    <title>Teatro LMR - Tu Teatro Favorito</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <!-- Iconos de Bootstrap -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        body {
+            background-color: #000;
+            color: #fff;
+            font-family: 'Arial', sans-serif;
+        }
+        .Capa_1{
+            fill: #fff;
+        }
+        .hero {
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6); /* Sombreado uniforme y más oscuro sobre la imagen */
+            z-index: 1; /* Asegura que esté sobre la imagen */
+        }
+        /* Media query para desktop: posicionar botón */
+        @media (min-width: 768px) {
+            .carousel-item {
+                height: 80vh; /* Tamaño fijo para desktop */
+            }
+            .hero-content .btn {
+                position: absolute;
+                bottom: -10rem;
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            #obrasGrid {
+                display: none; /* Ocultar grid en desktop */
+            }
+            .historia-teatro .row {
+                display: flex;
+                align-items: center;
+            }
+            .historia-teatro .col-md-6 {
+                padding: 20px;
+            }
+            .mision-vision .row {
+                display: flex;
+            }
+            .mision-vision .col-md-6 {
+                padding: 20px;
+            }
+        }
+        /* Media query para móviles: fullscreen y posicionar botón */
+        @media (max-width: 767px) {
+            .hero {
+                height: 100vh;
+            }
+            .carousel-item {
+                height: 100vh;
+            }
+            .hero-content .btn {
+                position: absolute;
+                bottom: -10rem; /* Igualado a desktop */
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            #obrasCarousel {
+                display: none; /* Ocultar carrusel en móvil */
+            }
+            #obrasGrid {
+                display: grid; /* Mostrar grid en móvil */
+                grid-template-columns: repeat(2, 1fr); /* 2 columnas para 2x2 */
+                gap: 1rem; /* Espacio entre tarjetas */
+            }
+            .container {
+                padding-left: 0;
+                padding-right: 0; /* Quitar padding lateral para ocupar todo el espacio */
+            }
+        }
+        .hero-content {
+            position: relative;
+            top: 30%;
+            z-index: 1; /* Encima del overlay */
+            color: #fff; /* Siempre blanco */
+        }
+        .carousel-item {
+            background-size: cover;
+            background-position: center;
+        }
+        .card {
+            background-color: #111;
+            border: none;
+            transition: transform 0.3s;
+        }
+        .card:hover {
+            transform: scale(1.05);
+        }
+        .card-body {
+            position: relative; /* Para posicionar el botón absolutamente */
+            padding-bottom: 50px; /* Espacio para el botón */
+        }
+        .card-body .card-text {
+            display: -webkit-box;
+            -webkit-line-clamp: 2; /* Limitar a 2 líneas */
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .card-body .btn {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+        }
+        .carousel-item img {
+            height: 300px;
+            object-fit: cover;
+        }
+        .historia-teatro {
+            background-color: #fff; /* Fondo blanco para contrastar */
+            color: #000; /* Texto negro */
+            padding: 40px 0;
+            border-top: 2px solid #000; /* Línea negra separadora */
+        }
+        .mision-vision {
+            background-color: #fff; /* Fondo blanco para contrastar */
+            color: #000; /* Texto negro */
+            padding: 40px 0;
+            border-top: 10px solid #000; /* Línea negra separadora */
+        }
+        footer {
+            background-color: #111;
+            padding: 20px 0;
+        }
+    </style>
 </head>
 <body>
-    <header>
-        <nav>
-            <section>
-                <svg xmlns="http://www.w3.org/2000/svg" class="logo" viewBox="0 0 755.90533 755.90533" width="110" height="110">
-                <g transform="matrix(1.3333333,0,0,-1.3333333,0,755.90533)">
-                    <g transform="translate(79.27,111.892)">
-                    <path fill="#DC2011" d="m 0,0 c 51.325,27.383 64.414,71.822 63.027,125.481 -1.567,60.68 -0.532,121.429 -0.368,182.147 0.03,11.169 -0.335,23.144 0.186,36.277 3.684,-0.021 16.36,-0.093 20.045,-0.053 0.1,-7.968 -0.056,-11.277 0,-17.757 C 83.615,242.748 84.563,162.979 80.333,81.22 79.127,57.9 71.936,31.361 50.472,16.889 c 27.273,6.919 49.011,40.431 49.171,86.048 0.249,70.835 -0.088,141.674 0.314,212.508 0.055,9.76 0.156,16.879 0.231,28.408 3.623,0.026 15.858,-0.011 19.32,0.023 0.137,-9.38 0.247,-16.068 0.302,-24.668 0.461,-72.859 -0.145,-145.728 0.574,-218.583 0.346,-35.077 -7.863,-68.025 -40.893,-85.469 34.481,7.251 56.775,38.249 57.207,81.113 0.714,70.831 0.189,141.675 0.186,212.514 0,10.939 0.058,24.167 0.058,35.106 6.404,0.083 16.556,-0.037 21.11,-0.015 0,-10.126 -0.107,-13.086 -0.108,-20.257 -0.009,-75.89 3.939,-152.016 -1.194,-227.562 -2.048,-30.149 -7.664,-59.693 -32.716,-82.195 27.82,10.494 48.972,39.853 49.214,80.266 0.429,71.848 0.137,143.701 0.146,215.551 0.001,10.802 -0.049,24.48 -0.049,35.282 4.92,-0.007 18.662,-0.029 22.577,-0.013 0.158,-10.543 -0.112,-13.9 -0.053,-21.367 0.616,-77.902 2.128,-155.899 -0.986,-233.695 C 192.642,33.877 149.022,-1.476 93.555,-0.136 62.387,0.618 31.186,0 0,0"/>
-                    </g>
-                    <g transform="translate(435.6875,131.0639)">
-                    <path fill="#DC2011" d="m 0,0 c -32.532,32.379 -32.706,72.419 -31.891,113.538 1.164,58.652 0.273,117.346 0.259,176.022 -0.002,10.682 0.054,24.438 0.054,35.12 7.008,-0.001 12.283,-0.086 20.826,-0.002 -0.195,-9.8 -0.271,-20.51 -0.158,-30.565 0.729,-64.737 1.662,-129.516 0.048,-194.219 -1.29,-51.745 12.081,-93.692 62.834,-119.698 -40.397,0 -81.118,-3.179 -121.099,0.891 -40.37,4.109 -73.898,45.162 -75.21,91.043 -2.195,76.821 -1.085,153.751 -0.273,230.623 0.081,7.589 -0.075,11.92 0.07,21.927 h 22 c 0,-49.307 -0.088,-101.553 -0.079,-150.859 0.007,-34.396 -0.653,-68.81 0.238,-103.183 0.968,-37.24 21.772,-65.826 61.909,-80.182 -40.851,31.298 -47.382,69.081 -46.577,110.633 1.234,63.711 0.133,127.464 0.718,191.192 0.098,10.634 -0.05,21.303 0.171,32.399 3.561,-0.026 16.394,-0.003 19.916,0 -0.06,-9.728 0.193,-20.153 0.239,-29.86 0.336,-70.814 0.284,-141.631 0.075,-212.446 -0.12,-40.833 16.968,-70.961 55.867,-89.095 -47.417,35.612 -38.554,86.252 -38.716,134.35 -0.188,55.64 -0.46,111.284 0.102,166.918 0.102,10.015 0.226,19.3 0.375,30.133 4.448,0 16.268,-0.016 19.544,0 -0.112,-10.2 -0.136,-21.901 -0.094,-32.095 0.284,-69.802 -0.143,-139.609 0.414,-209.408 C -48.095,40.282 -34.164,15.341 0,0"/>
-                    </g>
-                </g>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-black fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="maquet.html">
+                <svg id="Capa_1" data-name="Capa 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 521.59 438.41" width="50" height="50" fill="#fff">
+                        <path d="M401.62,528.86a3.64,3.64,0,0,0-2-.55,94.46,94.46,0,0,1-23.72-6.13,95.5,95.5,0,0,1-60.05-88.8q0-118.75,0-237.51a4.79,4.79,0,0,1,.18-2.12,2.85,2.85,0,0,1,.58-.12l16.85,0a1.84,1.84,0,0,1,.47.14,6.53,6.53,0,0,1,.13.87c0,.56,0,1.12,0,1.67V433.39A94.25,94.25,0,0,0,343.59,475a95.88,95.88,0,0,0,59.83,50.38,90.33,90.33,0,0,0,14.4,2.93,3.73,3.73,0,0,1,2,.53Z" transform="translate(-45.78 -193.61)"/>
+                        <path d="M120.73,528.86a3,3,0,0,1,1.85-.53A95.83,95.83,0,0,0,201.37,464a94.14,94.14,0,0,0,4.16-17.84,105.21,105.21,0,0,0,.86-13.62q0-118.24,0-236.47v-2c.38-.51.81-.4,1.2-.4,2,0,3.95,0,5.92,0h9.26a4.49,4.49,0,0,1,1.72.16c0,.29.08.58.09.87s0,.71,0,1.07q0,118.68,0,237.38a95.59,95.59,0,0,1-71.15,92.76A94.7,94.7,0,0,1,141,528.3a3.13,3.13,0,0,0-2,.56Z" transform="translate(-45.78 -193.61)"/>
+                        <path d="M474.5,528.86a3.29,3.29,0,0,0-2-.56A95.48,95.48,0,0,1,388.81,433q0-37.78,0-75.58V195.94c0-.7,0-1.39,0-2.16a5.08,5.08,0,0,1,.79-.15h16.55a5.08,5.08,0,0,1,.66.1,5.2,5.2,0,0,1,.16.86c0,.55,0,1.11,0,1.67V432.1c0,3.49.07,7,.41,10.46a95.77,95.77,0,0,0,70.05,83.14,88.72,88.72,0,0,0,13.23,2.62,3.45,3.45,0,0,1,2,.54Z" transform="translate(-45.78 -193.61)"/>
+                        <path d="M84,528.86a5.06,5.06,0,0,1,2.19-.54,93.37,93.37,0,0,0,17-3.72,95.78,95.78,0,0,0,66.72-91.43V195.93c0-.7,0-1.4,0-2.17a5.13,5.13,0,0,1,.81-.13h16.4a7,7,0,0,1,.8.1,6.89,6.89,0,0,1,.15.87c0,.46,0,.91,0,1.37V433.36a95.75,95.75,0,0,1-64.45,90.47,97.82,97.82,0,0,1-18.1,4.35c-.8.11-1.61.2-2.41.34a2.49,2.49,0,0,0-.64.34Z" transform="translate(-45.78 -193.61)"/>
+                        <path d="M510.93,528.86a2.91,2.91,0,0,0-1.84-.55,95.85,95.85,0,0,1-81.71-75,92,92,0,0,1-2.08-19.58V194c.44-.49.92-.36,1.36-.36,2.68,0,5.36,0,8,0h7.14c.49,0,1,0,1.55.07,0,.39.1.68.1,1,0,.61,0,1.22,0,1.82V433.42a94.2,94.2,0,0,0,10.42,43.39,95.86,95.86,0,0,0,63.24,49.7,92.05,92.05,0,0,0,10.14,1.82,3,3,0,0,1,1.85.53Z" transform="translate(-45.78 -193.61)"/>
+                        <path d="M157.17,528.86a3.5,3.5,0,0,1,2-.54,96,96,0,0,0,80.76-71.44,83.94,83.94,0,0,0,2.62-16.3c.16-2.67.28-5.35.28-8q0-118.3,0-236.6c0-.7,0-1.4,0-2.16a4.09,4.09,0,0,1,.79-.16h16.55a5.09,5.09,0,0,1,.66.09,8.6,8.6,0,0,1,.15.86c0,.4,0,.81,0,1.21q0,118.75,0,237.51a95.79,95.79,0,0,1-74.84,93.46,84.51,84.51,0,0,1-8.81,1.54,3.26,3.26,0,0,0-2,.56Z" transform="translate(-45.78 -193.61)"/>
+                        <path d="M193.61,528.86a3.6,3.6,0,0,1,2-.54q37.73-5.1,62.05-34.36a95,95,0,0,0,21.66-60.47q0-87.12,0-174.24V195.8c0-.64,0-1.29,0-1.94a3.15,3.15,0,0,1,1.7-.24h14.58c.55,0,1.1,0,1.71,0a8,8,0,0,1,.17.92c0,.51,0,1,0,1.52q0,118.61,0,237.23a95.87,95.87,0,0,1-64.4,90.48,97.74,97.74,0,0,1-18.26,4.38c-.8.12-1.6.21-2.4.35a2.67,2.67,0,0,0-.66.32Z" transform="translate(-45.78 -193.61)"/>
+                        <path d="M438.06,528.86a3.54,3.54,0,0,0-2-.56,95.81,95.81,0,0,1-79.94-68.17,89.32,89.32,0,0,1-3.42-18.61c-.19-2.68-.34-5.36-.34-8q0-118.92,0-237.83c0-.6,0-1.2,0-1.86a4,4,0,0,1,.79-.16h16.54a4.84,4.84,0,0,1,.66.1,6.87,6.87,0,0,1,.17.86c0,.61,0,1.22,0,1.82q0,118.17,0,236.32a98.8,98.8,0,0,0,.76,12.87,92.77,92.77,0,0,0,12.26,35.93q19.9,33.38,57.33,44.13a85.53,85.53,0,0,0,13.37,2.67,3.62,3.62,0,0,1,2,.53Z" transform="translate(-45.78 -193.61)"/>
                 </svg>
-                <h1 class="title"></h2>
-            </section>
-
-            <section class="nav-links-container">
-                <ul class="nav-links">
-                    <li>
-                        <a href="#">Inicio</a>
-                    </li>
-                    <li>
-                        <a href="#">Programación</a>
-                    </li>
-                    <li>
-                        <a href="#">Biografía</a>
-                    </li>
-                    <li>
-                        <a href="#">Contactanos</a>
-                    </li>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link active" href="maquet.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="cartelera.html">Cartelera</a></li>
+                    <li class="nav-item"><a class="nav-link" href="informacion.html">Información</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
                 </ul>
-            </section>
+            </div>
+        </div>
+    </nav>
 
-            <section class="log-case"></section>
-        </nav>
-    </header>
+    <!-- Hero Carousel -->
+    <section id="home" class="hero carousel slide" data-bs-ride="carousel" data-bs-interval="15000">
+        <div class="carousel-inner">
+            <!-- Slide 1: Hamlet -->
+            <div class="carousel-item active" style="background-image: url('https://picsum.photos/1920/1080?random=1');">
+                <div class="hero-content">
+                    <h1 class="display-4">Hamlet: La Tragedia Eterna</h1>
+                    <p class="lead">Una obra maestra de Shakespeare que te llevará a un viaje de venganza y locura. ¡Reserva tu entrada ahora!</p>
+                    <button class="btn btn-danger btn-lg" data-bs-toggle="modal" data-bs-target="#reservaModal">Reservar Ahora</button>
+                </div>
+            </div>
+            <!-- Slide 2: Comedia -->
+            <div class="carousel-item" style="background-image: url('https://picsum.photos/1920/1080?random=2');">
+                <div class="hero-content">
+                    <h1 class="display-4">Risas Inolvidables</h1>
+                    <p class="lead">Descubre nuestras comedias que te harán reír hasta las lágrimas. ¡No te lo pierdas!</p>
+                    <button class="btn btn-danger btn-lg" data-bs-toggle="modal" data-bs-target="#reservaModal">Reservar Ahora</button>
+                </div>
+            </div>
+            <!-- Slide 3: Solicitar Sala -->
+            <div class="carousel-item" style="background-image: url('https://picsum.photos/1920/1080?random=3');">
+                <div class="hero-content">
+                    <h1 class="display-4">Solicita Nuestra Sala</h1>
+                    <p class="lead">¿Quieres organizar tu propio evento? Solicita el alquiler de nuestra sala y hazlo realidad.</p>
+                    <button class="btn btn-warning btn-lg" data-bs-toggle="modal" data-bs-target="#solicitudModal">Solicitar Sala</button>
+                </div>
+            </div>
+        </div>
+        <!-- Controles del carrusel -->
+        <button class="carousel-control-prev" type="button" data-bs-target="#home" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#home" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
+    </section>
 
-    <main>
-        <section>
-            <h1>Teatro <br> Luis Mariano Rivera </h1>
-            <button> Programación </button>
-        </section>
+    <!-- Carruseles de Obras -->
+    <div class="container my-5">
+        <h2 class="text-center mb-4">Obras en Cartelera</h2>
+        
+        <!-- Carrusel para desktop -->
+        <div id="obrasCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                <!-- Primera fila: Romeo y Julieta, Macbeth -->
+                <div class="carousel-item active">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="card mb-4">
+                                <img src="https://picsum.photos/300/200?random=1" class="card-img-top" alt="Romeo y Julieta">
+                                <div class="card-body">
+                                    <h5 class="card-title">Romeo y Julieta</h5>
+                                    <p class="card-text">Amor prohibido en Verona.</p>
+                                    <button class="btn btn-danger">Más Info</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card mb-4">
+                                <img src="https://picsum.photos/300/200?random=2" class="card-img-top" alt="Macbeth">
+                                <div class="card-body">
+                                    <h5 class="card-title">Macbeth</h5>
+                                    <p class="card-text">Ambición y traición.</p>
+                                    <button class="btn btn-danger">Más Info</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Segunda fila: La Jaula de las Locas, El Fantasma de la Ópera -->
+                <div class="carousel-item">
+                    <div class="row">
+                        <div class="col-md-3">
+                            <div class="card mb-4">
+                                <img src="https://picsum.photos/300/200?random=3" class="card-img-top" alt="La Jaula de las Locas">
+                                <div class="card-body">
+                                    <h5 class="card-title">La Jaula de las Locas</h5>
+                                    <p class="card-text">Risas garantizadas.</p>
+                                    <button class="btn btn-danger">Más Info</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card mb-4">
+                                <img src="https://picsum.photos/300/200?random=4" class="card-img-top" alt="El Fantasma de la Ópera">
+                                <div class="card-body">
+                                    <h5 class="card-title">El Fantasma de la Ópera</h5>
+                                    <p class="card-text">Música y misterio en el teatro.</p>
+                                    <button class="btn btn-danger">Más Info</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#obrasCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#obrasCarousel" data-bs-slide="next">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            </button>
+        </div>
 
-        <section></section>
+        <!-- Grid para móvil -->
+        <div id="obrasGrid">
+            <div class="card mb-4">
+                <img src="https://picsum.photos/300/200?random=1" class="card-img-top" alt="Romeo y Julieta">
+                <div class="card-body">
+                    <h5 class="card-title">Romeo y Julieta</h5>
+                    <p class="card-text">Amor prohibido en Verona.</p>
+                    <button class="btn btn-danger">Más Info</button>
+                </div>
+            </div>
+            <div class="card mb-4">
+                <img src="https://picsum.photos/300/200?random=2" class="card-img-top" alt="Macbeth">
+                <div class="card-body">
+                    <h5 class="card-title">Macbeth</h5>
+                    <p class="card-text">Ambición y traición.</p>
+                    <button class="btn btn-danger">Más Info</button>
+                </div>
+            </div>
+            <div class="card mb-4">
+                <img src="https://picsum.photos/300/200?random=3" class="card-img-top" alt="La Jaula de las Locas">
+                <div class="card-body">
+                    <h5 class="card-title">La Jaula de las Locas</h5>
+                    <p class="card-text">Risas garantizadas.</p>
+                    <button class="btn btn-danger">Más Info</button>
+                </div>
+            </div>
+            <div class="card mb-4">
+                <img src="https://picsum.photos/300/200?random=4" class="card-img-top" alt="El Fantasma de la Ópera">
+                <div class="card-body">
+                    <h5 class="card-title">El Fantasma de la Ópera</h5>
+                    <p class="card-text">Música y misterio en el teatro.</p>
+                    <button class="btn btn-danger">Más Info</button>
+                </div>
+            </div>
+        </div>
 
-        <section></section>
-    </main>
+        <!-- Botón Cartelera -->
+        <div class="text-center mt-4">
+            <button class="btn btn-warning btn-lg">Cartelera</button>
+        </div>
+    </div>
 
+    <!-- Historia del Teatro -->
+    <div class="historia-teatro">
+        <div class="container">
+            <h2 class="text-center mb-4">Historia del Teatro</h2>
+            <div class="row">
+                <div class="col-md-6">
+                    <img src="https://picsum.photos/800/400?random=5" alt="Imagen random de teatro" class="img-fluid">
+                </div>
+                <div class="col-md-6">
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Misión y Visión -->
+    <div class="mision-vision">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h2 class="text-center mb-4">Misión</h2>
+                    <p class="text-center">
+                        Crear una inovadora empresa cultural que se constituya en la principal herramienta que impulse el surgimiento de un sólido, profesional e interdisicplinario movimiento artístico, que fomente el intercambio con la cultura universal y se convierta en el eje central del desarollo integral del Estado Sucre; permitiendo su integración a la mundialización.
+                    </p>
+                </div>
+                <div class="col-md-6">
+                    <h2 class="text-center mb-4">Visión</h2>
+                    <p class="text-center">
+                        La infraestructura de un nuevo movimiento artístico sucrense en venezuela y el mundo en la próxima década, que pueda aglutinar las más variadas manifestaciones culturales, asentando en cada uno de ellas nuestro acervo cultural con trasendencia, más allá de nuestars fronteras.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
     <footer>
-        <p>&copy; 2023 Luis Mariano Rivera</p>
+        <div class="container text-center">
+            <p>&copy; 2023 Teatro LMR. Todos los derechos reservados.</p>
+            <p>Dirección: Calle Ficticia 123, Ciudad. Tel: +123 456 7890</p>
+            <a href="#" class="text-light me-3"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="text-light me-3"><i class="bi bi-threads"></i></a>
+            <a href="#" class="text-light me-3"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="text-light"><i class="bi bi-youtube"></i></a>
+        </div>
     </footer>
-</body>
 
+    <!-- Modal de Reserva -->
+    <div class="modal fade" id="reservaModal" tabindex="-1" aria-labelledby="reservaModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content bg-dark text-white">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="reservaModalLabel">Reservar Entrada</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="mb-3">
+                            <label for="fecha" class="form-label">Fecha</label>
+                            <input type="date" class="form-control" id="fecha">
+                        </div>
+                        <div class="mb-3">
+                            <label for="hora" class="form-label">Hora</label>
+                            <select class="form-select" id="hora">
+                                <option>20:00</option>
+                                <option>22:00</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="asientos" class="form-label">Número de Asientos</label>
+                            <input type="number" class="form-control" id="asientos" min="1">
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                    <button type="button" class="btn btn-danger">Confirmar Reserva</button>
+                </div>
+            </div>
+        </div>
+    </div>
 
-<!-- Scripts -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
-</html>
+    <!-- Modal de Solicitud de Sala -->
+    <div class="modal fade" id="solicitudModal" tabindex="-1" aria-labelledby="solicitudModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content bg-dark text-white">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="solicitudModalLabel">Solicitar Alquiler de Sala</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="mb-3">
+                            <label for="nombre" class="form-label">Nombre</label>
+                            <input type="text" class="form-control" id="nombre" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="emailSolicitud" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="emailSolicitud" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="telefono" class="form-label">Teléfono</label>
+                            <input type="tel" class="form-control" id="telefono">
+                        </div>
+                        <div class="mb-3">
+                            <label for="fechaEvento" class="form-label">Fecha del Evento</label>
+                            <input type="date" class="form-control" id="fechaEvento" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="mensaje" class="form-label">Mensaje</label>
+                            <textarea class="form-control" id="mensaje" rows="3" placeholder="Describe tu evento..."></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                    <button type="button" class="btn btn-warning">Enviar Solicitud</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- JS Personalizado -->
+    <
