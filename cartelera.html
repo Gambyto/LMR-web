@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cartelera - Teatro LMR</title>
+   <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <!-- Iconos de Bootstrap -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        body {
+            background-color: #000;
+            color: #fff;
+            font-family: 'Arial', sans-serif;
+        }
+        .hero {
+            height: 50vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            background-image: url('https://picsum.photos/1920/1080?random=10');
+            background-size: cover;
+            background-position: center;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            color: #fff;
+        }
+        .card {
+            background-color: #111;
+            border: none;
+            transition: transform 0.3s;
+            margin-bottom: 20px;
+        }
+        .card:hover {
+            transform: scale(1.05);
+        }
+        .card-body {
+            position: relative;
+            padding-bottom: 50px;
+        }
+        .card-body .card-text {
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .card-body .btn {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+        }
+        .card-body .btn-secondary {
+            bottom: 10px;
+            right: 10px;
+        }
+        footer {
+            background-color: #111;
+            padding: 20px 0;
+        }
+        .obra-info {
+            margin-top: 10px;
+            font-size: 0.9em;
+            color: #ccc;
+        }
+        .pagination-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        .page {
+            display: none;
+        }
+        .page.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-black fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="maquet.html">Teatro LMR</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="maquet.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="cartelera.html">Cartelera</a></li>
+                    <li class="nav-item"><a class="nav-link" href="informacion.html">Información</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+                </ul>
+                
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="display-4">Cartelera de Teatro LMR</h1>
+            <p class="lead">Descubre todas nuestras obras en cartelera. ¡Reserva tu entrada ahora!</p>
+        </div>
+    </section>
+
+    <!-- Obras en Cartelera -->
+    <div class="container my-5">
+        <h2 class="text-center mb-4">Obras en Cartelera</h2>
+        
+        <!-- Página 1 -->
+        <div class="row " id="page1">
+            <div class="col-lg-6 col-md-6 col-sm-12">
+                <div class="card">
+                    <img src="https://picsum.photos/600/400?random=1" class="card-img-top" alt="Romeo y Julieta">
+                    <div class="card-body">
+                        <h5 class="card-title">Romeo y Julieta</h5>
+                        <p class="card-text">Una historia clásica de amor prohibido entre dos jóvenes de familias enemigas en Verona. Una tragedia eterna que explora temas de pasión, lealtad y destino.</p>
+                        <div class="obra-info">
+                            <strong>Fecha:</strong> 15 de Octubre, 2023<br>
+                            <strong>Hora:</strong> 20:00<br>
+                            <strong>Duración:</strong> 2 horas
+                        </div>
+                        <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#reservaModal">Reservar</button>
+                        <button class="btn btn-secondary">Más Info</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-12">
+                <div class="card">
+                    <img src="https://picsum.photos/600/400?random=2" class="card-img-top" alt="Macbeth">
+                    <div class="card-body">
+                        <h5 class="card-title">Macbeth</h5>
+                        <p class="card-text">La ambición desenfrenada de un general escocés que, influenciado por brujas y su esposa, comete traición para ascender al trono. Una obra sobre poder y locura.</p>
+                        <div class="obra-info">
+                            <strong>Fecha:</strong> 20 de Octubre, 2023<br>
+                            <strong>Hora:</strong> 19:30<br>
+                            <strong>Duración:</strong> 2.5 horas
+                        </div>
+                        <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#reservaModal">Reservar</button>
+                        <button class="btn btn-secondary">Más Info</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-12">
+                <div class="card">
+                    <img src="https://picsum.photos/600/400?random=1" class="card-img-top" alt="Romeo y Julieta">
+                    <div class="card-body">
+                        <h5 class="card-title">Romeo y Julieta</h5>
+                        <p class="card-text">Una historia clásica de amor prohibido entre dos jóvenes de familias enemigas en Verona. Una tragedia eterna que explora temas de pasión, lealtad y destino.</p>
+                        <div class="obra-info">
+                            <strong>Fecha:</strong> 15 de Octubre, 2023<br>
+                            <strong>Hora:</strong> 20:00<br>
+                            <strong>Duración:</strong> 2 horas
+                        </div>
+                        <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#reservaModal">Reservar</button>
+                        <button class="btn btn-secondary">Más Info</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-12">
+                <div class="card">
+                    <img src="https://picsum.photos/600/400?random=2" class="card-img-top" alt="Macbeth">
+                    <div class="card-body">
+                        <h5 class="card-title">Macbeth</h5>
+                        <p class="card-text">La ambición desenfrenada de un general escocés que, influenciado por brujas y su esposa, comete traición para ascender al trono. Una obra sobre poder y locura.</p>
+                        <div class="obra-info">
+                            <strong>Fecha:</strong> 20 de Octubre, 2023<br>
+                            <strong>Hora:</strong> 19:30<br>
+                            <strong>Duración:</strong> 2.5 horas
+                        </div>
+                        <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#reservaModal">Reservar</button>
+                        <button class="btn btn-secondary">Más Info</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-12">
+                <div class="card">
+                    <img src="https://picsum.photos/600/400?random=1" class="card-img-top" alt="Romeo y Julieta">
+                    <div class="card-body">
+                        <h5 class="card-title">Romeo y Julieta</h5>
+                        <p class="card-text">Una historia clásica de amor prohibido entre dos jóvenes de familias enemigas en Verona. Una tragedia eterna que explora temas de pasión, lealtad y destino.</p>
+                        <div class="obra-info">
+                            <strong>Fecha:</strong> 15 de Octubre, 2023<br>
+                            <strong>Hora:</strong> 20:00<br>
+                            <strong>Duración:</strong> 2 horas
+                        </div>
+                        <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#reservaModal">Reservar</button>
+                        <button class="btn btn-secondary">Más Info</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-12">
+                <div class="card">
+                    <img src="https://picsum.photos/600/400?random=2" class="card-img-top" alt="Macbeth">
+                    <div class="card-body">
+                        <h5 class="card-title">Macbeth</h5>
+                        <p class="card-text">La ambición desenfrenada de un general escocés que, influenciado por brujas y su esposa, comete traición para ascender al trono. Una obra sobre poder y locura.</p>
+                        <div class="obra-info">
+                            <strong>Fecha:</strong> 20 de Octubre, 2023<br>
+                            <strong>Hora:</strong> 19:30<br>
+                            <strong>Duración:</strong> 2.5 horas
+                        </div>
+                        <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#reservaModal">Reservar</button>
+                        <button class="btn btn-secondary">Más Info</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Página 2 -->
+        <div class="row page" id="page2">
+            <div class="col-lg-6 col-md-6 col-sm-12">
+                <div class="card">
+                    <img src="https://picsum.photos/600/400?random=3" class="card-img-top" alt="La Jaula de las Locas">
+                    <div class="card-body">
+                        <h5 class="card-title">La Jaula de las Locas</h5>
+                        <p class="card-text">Una comedia musical hilarante sobre un hombre que se hace pasar por homosexual para complacer a su suegro. Risas garantizadas con temas de identidad y aceptación.</p>
+                        <div class="obra-info">
+                            <strong>Fecha:</strong> 25 de Octubre, 2023<br>
+                            <strong>Hora:</strong> 21:00<br>
+                            <strong>Duración:</strong> 1.5 horas
+                        </div>
+                        <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#reservaModal">Reservar</button>
+                        <button class="btn btn-secondary">Más Info</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-12">
+                <div class="card">
+                    <img src="https://picsum.photos/600/400?random=4" class="card-img-top" alt="El Fantasma de la Ópera">
+                    <div class="card-body">
+                        <h5 class="card-title">El Fantasma de la Ópera</h5>
+                        <p class="card-text">Un musical épico sobre un fantasma deformado que vive en las alcantarillas de la Ópera de París y se enamora de una joven soprano. Música inolvidable y misterio.</p>
+                        <div class="obra-info">
+                            <strong>Fecha:</strong> 30 de Octubre, 2023<br>
+                            <strong>Hora:</strong> 20:00<br>
+                            <strong>Duración:</strong> 3 horas
+                        </div>
+                        <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#reservaModal">Reservar</button>
+                        <button class="btn btn-secondary">Más Info</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Paginación 
+        <nav class="pagination-container">
+            <ul class="pagination">
+                <li class="page-item"><a class="page-link" href="#" onclick="showPage(1)">1</a></li>
+                <li class="page-item"><a class="page-link" href="#" onclick="showPage(2)">2</a></li>
+            </ul>
+        </nav>
+        -->
+    </div>
+
+    <!-- Obras Pasadas -->
+    <div class="container my-5">
+        <h2 class="text-center mb-4">Obras Pasadas</h2>
+        <div class="row">
+            <div class="col-lg-6 col-md-6 col-sm-12">
+                <div class="card">
+                    <img src="https://picsum.photos/600/400?random=5" class="card-img-top" alt="Hamlet">
+                    <div class="card-body">
+                        <h5 class="card-title">Hamlet</h5>
+                        <p class="card-text">La tragedia de un príncipe danés que busca venganza por el asesinato de su padre. Una obra maestra de Shakespeare sobre indecisión y locura.</p>
+                        <div class="obra-info">
+                            <strong>Fecha:</strong> Emitida en Mayo 2023<br>
+                            <strong>Duración:</strong> 2.5 horas
+                        </div>
+                        <button class="btn btn-secondary">Más Info</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-12">
+                <div class="card">
+                    <img src="https://picsum.photos/600/400?random=6" class="card-img-top" alt="Otelo">
+                    <div class="card-body">
+                        <h5 class="card-title">Otelo</h5>
+                        <p class="card-text">La tragedia de un general moro celoso, manipulado por su alférez Iago. Una exploración profunda de los celos y la traición.</p>
+                        <div class="obra-info">
+                            <strong>Fecha:</strong> Emitida en Junio 2023<br>
+                            <strong>Duración:</strong> 2 horas
+                        </div>
+                        <button class="btn btn-secondary">Más Info</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-12">
+                <div class="card">
+                    <img src="https://picsum.photos/600/400?random=7" class="card-img-top" alt="El Rey Lear">
+                    <div class="card-body">
+                        <h5 class="card-title">El Rey Lear</h5>
+                        <p class="card-text">La historia de un rey anciano que divide su reino entre sus hijas, llevando a traición y locura. Una tragedia sobre poder y familia.</p>
+                        <div class="obra-info">
+                            <strong>Fecha:</strong> Emitida en Julio 2023<br>
+                            <strong>Duración:</strong> 3 horas
+                        </div>
+                        <button class="btn btn-secondary">Más Info</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-12">
+                <div class="card">
+                    <img src="https://picsum.photos/600/400?random=8" class="card-img-top" alt="La Tempestad">
+                    <div class="card-body">
+                        <h5 class="card-title">La Tempestad</h5>
+                        <p class="card-text">La última obra de Shakespeare, sobre un duque exiliado que usa magia para vengarse y reconciliarse. Una comedia romántica con elementos fantásticos.</p>
+                        <div class="obra-info">
+                            <strong>Fecha:</strong> Emitida en Agosto 2023<br>
+                            <strong>Duración:</strong> 2 horas
+                        </div>
+                        <button class="btn btn-secondary">Más Info</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container text-center">
+            <p>&copy; 2023 Teatro LMR. Todos los derechos reservados.</p>
+            <p>Dirección: Calle Ficticia 123, Ciudad. Tel: +123 456 7890</p>
+            <a href="#" class="text-light me-3"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="text-light me-3"><i class="bi bi-threads"></i></a>
+            <a href="#" class="text-light me-3"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="text-light"><i class="bi bi-youtube"></i></a>
+        </div>
+    </footer>
+
+    <!-- Modal de Reserva -->
+    <div class="modal fade" id="reservaModal" tabindex="-1" aria-labelledby="reservaModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content bg-dark text-white">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="reservaModalLabel">Reservar Entrada</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="mb-3">
+                            <label for="obra" class="form-label">Seleccionar Obra</label>
+                            <select class="form-select" id="obra">
+                                <option>Romeo y Julieta</option>
+                                <option>Macbeth</option>
+                                <option>La Jaula de las Locas</option>
+                                <option>El Fantasma de la Ópera</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="fecha" class="form-label">Fecha</label>
+                            <input type="date" class="form-control" id="fecha">
+                        </div>
+                        <div class="mb-3">
+                            <label for="hora" class="form-label">Hora</label>
+                            <select class="form-select" id="hora">
+                                <option>19:30</option>
+                                <option>20:00</option>
+                                <option>21:00</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="asientos" class="form-label">Número de Asientos</label>
+                            <input type="number" class="form-control" id="asientos" min="1">
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                    <button type="button" class="btn btn-danger">Confirmar Reserva</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- JS Personalizado -->
+    <script>
+        // Simulación de búsqueda
+        document.getElementById('searchInput').addEventListener('input', function() {
+            const query = this.value.toLowerCase();
+            const cards = document.querySelectorAll('.card-title');
+            cards.forEach(card => {
+                const title = card.textContent.toLowerCase();
+                card.closest('.card').style.display = title.includes(query) ? 'block' : 'none';
+            });
+        });
+
+        // Paginación
+        //function showPage(pageNumber) {
+        //    const pages = document.querySelectorAll('.page');
+        //    pages.forEach(page => page.classList.remove('active'));
+        //    document.getElementById('page' + pageNumber).classList.add('active');
+        //}
+    </script>
+</body>
+</html>

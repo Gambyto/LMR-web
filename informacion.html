@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Información - Teatro LMR</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <!-- Iconos de Bootstrap -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        body {
+            background-color: #000;
+            color: #fff;
+            font-family: 'Arial', sans-serif;
+        }
+        .hero {
+            height: 50vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            background-image: url('https://picsum.photos/1920/1080?random=15');
+            background-size: cover;
+            background-position: center;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            color: #fff;
+        }
+        .historia-teatro, .mision-vision, .organigrama, .cargos {
+            background-color: #fff;
+            color: #000;
+            padding: 40px 0;
+        }
+        .historia-teatro .row {
+            margin-bottom: 40px;
+        }
+        .historia-teatro img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+        .organigrama img {
+            width: 100%;
+            max-width: 800px;
+            height: auto;
+            border-radius: 8px;
+            display: block;
+            margin: 0 auto 20px;
+        }
+        .cargos .card {
+            margin-bottom: 20px;
+            border: none;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .cargos .card-img-top {
+            height: 200px;
+            object-fit: cover;
+        }
+        .mision-vision{
+             border-top: 10px solid #000;
+        }
+        .organigrama{
+             border-top: 10px solid #000;
+        }
+        footer {
+            background-color: #111;
+            padding: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-black fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="maquet.html">Teatro LMR</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item"><a class="nav-link" href="maquet.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="cartelera.html">Cartelera</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="informacion.html">Información</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+                </ul>
+               
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="display-4">Información del Teatro LMR</h1>
+            <p class="lead">Conoce más sobre nosotros, nuestra historia y lo que ofrecemos.</p>
+        </div>
+    </section>
+
+    <!-- Historia del Teatro -->
+    <div class="historia-teatro">
+        <div class="container">
+            <h2 class="text-center mb-5">Historia del Teatro</h2>
+            
+            <!-- Bloque 1 -->
+            <div class="row align-items-center mb-5">
+                <div class="col-md-6">
+                    <img src="https://picsum.photos/600/400?random=16" alt="Imagen 1 de historia del teatro">
+                </div>
+                <div class="col-md-6">
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+                </div>
+            </div>
+            
+            <!-- Bloque 2 -->
+            <div class="row align-items-center mb-5">
+                <div class="col-md-6 order-md-2">
+                    <img src="https://picsum.photos/600/400?random=17" alt="Imagen 2 de historia del teatro">
+                </div>
+                <div class="col-md-6 order-md-1">
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+                </div>
+            </div>
+            
+            <!-- Bloque 3 -->
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <img src="https://picsum.photos/600/400?random=18" alt="Imagen 3 de historia del teatro">
+                </div>
+                <div class="col-md-6">
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Misión y Visión -->
+    <div class="mision-vision">
+        <div class="container">
+            <h2 class="text-center mb-5">Misión y visión de nuestra institución</h2>
+            
+            <h3 class="text-center mb-3">Misión</h3>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+            
+            <h3 class="text-center mb-3 mt-5">Visión</h3>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+        </div>
+    </div>
+
+    <!-- Organigrama -->
+    <div class="organigrama">
+        <div class="container">
+            <h2 class="text-center mb-5">Organigrama de nuestra institución</h2>
+            <div class="text-center">
+                <img src="https://picsum.photos/800/600?random=19" alt="Organigrama de Teatro LMR">
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Nuestros Cargos -->
+    <div class="cargos">
+        <div class="container">
+            <h2 class="text-center mb-5">Directivos</h2>
+            <div class="row">
+                <!-- Cargo 1 -->
+                <div class="col-lg-3 col-md-6 col-sm-12">
+                    <div class="card">
+                        <img src="https://picsum.photos/300/200?random=20" class="card-img-top" alt="Director General">
+                        <div class="card-body">
+                            <h5 class="card-title">Director General</h5>
+                            <p class="card-text">Responsable de la dirección estratégica y liderazgo de la institución. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Cargo 2 -->
+                <div class="col-lg-3 col-md-6 col-sm-12">
+                    <div class="card">
+                        <img src="https://picsum.photos/300/200?random=21" class="card-img-top" alt="Gerente de Producción">
+                        <div class="card-body">
+                            <h5 class="card-title">Gerente de Producción</h5>
+                            <p class="card-text">Encargado de la planificación y ejecución de producciones teatrales. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Cargo 3 -->
+                <div class="col-lg-3 col-md-6 col-sm-12">
+                    <div class="card">
+                        <img src="https://picsum.photos/300/200?random=22" class="card-img-top" alt="Coordinador de Marketing">
+                        <div class="card-body">
+                            <h5 class="card-title">Coordinador de Marketing</h5>
+                            <p class="card-text">Gestiona la promoción y publicidad de las obras. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Cargo 4 -->
+                <div class="col-lg-3 col-md-6 col-sm-12">
+                    <div class="card">
+                        <img src="https://picsum.photos/300/200?random=23" class="card-img-top" alt="Técnico de Escenario">
+                        <div class="card-body">
+                            <h5 class="card-title">Técnico de Escenario</h5>
+                            <p class="card-text">Maneja la iluminación, sonido y montaje de escenarios. Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container text-center">
+            <p>&copy; 2023 Teatro LMR. Todos los derechos reservados.</p>
+            <p>Dirección: Calle Ficticia 123, Ciudad. Tel: +123 456 7890</p>
+            <a href="#" class="text-light me-3"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="text-light me-3"><i class="bi bi-threads"></i></a>
+            <a href="#" class="text-light me-3"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="text-light"><i class="bi bi-youtube"></i></a>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

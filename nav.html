@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Header Navigation</title>
+    <style>
+        /* Fonts Styles */
+        @font-face {
+            font-family: 'nyght serif';
+            src: url(/Fonts/NyghtSerif-Light.woff2) format('woff2'),
+                 url(/Fonts/NyghtSerif-Light.woff) format('woff');
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        /* CSS Variables for Theming */
+        :root {
+            --primary-text-color: #ffffff;
+            --secondary-text-color: #000000;
+            --background-color: linear-gradient(#380F17, #8F0B13, #DC2011);
+            --header-color: linear-gradient(#00000000, var(--secondary-text-color));
+            --font-title: 'nyght serif', sans-serif;
+            --font-subtitle: 'Anton', serif;
+        }
+
+        /* Reset and Base Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            /* border: 1px solid blue; */ /* Comentado para producción */
+        }
+
+        body {
+            width: 100%;
+            min-height: 100vh;
+            font-family: var(--font-title);
+            color: var(--primary-text-color);
+            background: var(--background-color);
+            background-size: cover;
+            background-attachment: fixed;
+        }
+
+        /* Header Design */
+        header {
+            width: 100%;
+            height: 100px;
+            background: var(--header-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            width: 100%;
+            max-width: 1200px;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2rem;
+        }
+
+        /* Logo Section */
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo {
+            flex-shrink: 0;
+        }
+
+        .title {
+            font-size: 1.5rem;
+            font-weight: 300;
+            color: var(--primary-text-color);
+        }
+
+        /* Navigation Links */
+        .nav-links-container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            list-style: none;
+            gap: 2rem;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .nav-links li {
+            position: relative;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--primary-text-color);
+            font-size: 1rem;
+            font-weight: 300;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-links a:hover {
+            color: #DC2011;
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #DC2011;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::before {
+            width: 100%;
+        }
+
+        /* Login/User Section */
+        .user-section {
+            width: 150px;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                height: auto;
+                padding: 1rem;
+            }
+
+            header {
+                height: auto;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                gap: 1rem;
+                margin-top: 1rem;
+            }
+
+            .user-section {
+                width: 100%;
+                justify-content: center;
+                margin-top: 1rem;
+            }
+
+            .logo-section {
+                margin-bottom: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-links {
+                gap: 0.5rem;
+            }
+
+            .nav-links a {
+                font-size: 0.9rem;
+                padding: 0.4rem 0.8rem;
+            }
+
+            .title {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <section class="logo-section">
+                <svg xmlns="http://www.w3.org/2000/svg" class="logo" viewBox="0 0 755.90533 755.90533" width="110" height="110">
+                    <g transform="matrix(1.3333333,0,0,-1.3333333,0,755.90533)">
+                        <g transform="translate(79.27,111.892)">
+                            <path fill="#DC2011" d="m 0,0 c 51.325,27.383 64.414,71.822 63.027,125.481 -1.567,60.68 -0.532,121.429 -0.368,182.147 0.03,11.169 -0.335,23.144 0.186,36.277 3.684,-0.021 16.36,-0.093 20.045,-0.053 0.1,-7.968 -0.056,-11.277 0,-17.757 C 83.615,242.748 84.563,162.979 80.333,81.22 79.127,57.9 71.936,31.361 50.472,16.889 c 27.273,6.919 49.011,40.431 49.171,86.048 0.249,70.835 -0.088,141.674 0.314,212.508 0.055,9.76 0.156,16.879 0.231,28.408 3.623,0.026 15.858,-0.011 19.32,0.023 0.137,-9.38 0.247,-16.068 0.302,-24.668 0.461,-72.859 -0.145,-145.728 0.574,-218.583 0.346,-35.077 -7.863,-68.025 -40.893,-85.469 34.481,7.251 56.775,38.249 57.207,81.113 0.714,70.831 0.189,141.675 0.186,212.514 0,10.939 0.058,24.167 0.058,35.106 6.404,0.083 16.556,-0.037 21.11,-0.015 0,-10.126 -0.107,-13.086 -0.108,-20.257 -0.009,-75.89 3.939,-152.016 -1.194,-227.562 -2.048,-30.149 -7.664,-59.693 -32.716,-82.195 27.82,10.494 48.972,39.853 49.214,80.266 0.429,71.848 0.137,143.701 0.146,215.551 0.001,10.802 -0.049,24.48 -0.049,35.282 4.92,-0.007 18.662,-0.029 22.577,-0.013 0.158,-10.543 -0.112,-13.9 -0.053,-21.367 0.616,-77.902 2.128,-155.899 -0.986,-233.695 C 192.642,33.877 149.022,-1.476 93.555,-0.136 62.387,0.618 31.186,0 0,0"/>
+                        </g>
+                        <g transform="translate(435.6875,131.0639)">
+                            <path fill="#DC2011" d="m 0,0 c -32.532,32.379 -32.706,72.419 -31.891,113.538 1.164,58.652 0.273,117.346 0.259,176.022 -0.002,10.682 0.054,24.438 0.054,35.12 7.008,-0.001 12.283,-0.086 20.826,-0.002 -0.195,-9.8 -0.271,-20.51 -0.158,-30.565 0.729,-64.737 1.662,-129.516 0.048,-194.219 -1.29,-51.745 12.081,-93.692 62.834,-119.698 -40.397,0 -81.118,-3.179 -121.099,0.891 -40.37,4.109 -73.898,45.162 -75.21,91.043 -2.195,76.821 -1.085,153.751 -0.273,230.623 0.081,7.589 -0.075,11.92 0.07,21.927 h 22 c 0,-49.307 -0.088,-101.553 -0.079,-150.859 0.007,-34.396 -0.653,-68.81 0.238,-103.183 0.968,-37.24 21.772,-65.826 61.909,-80.182 -40.851,31.298 -47.382,69.081 -46.577,110.633 1.234,63.711 0.133,127.464 0.718,191.192 0.098,10.634 -0.05,21.303 0.171,32.399 3.561,-0.026 16.394,-0.003 19.916,0 -0.06,-9.728 0.193,-20.153 0.239,-29.86 0.336,-70.814 0.284,-141.631 0.075,-212.446 -0.12,-40.833 16.968,-70.961 55.867,-89.095 -47.417,35.612 -38.554,86.252 -38.716,134.35 -0.188,55.64 -0.46,111.284 0.102,166.918 0.102,10.015 0.226,19.3 0.375,30.133 4.448,0 16.268,-0.016 19.544,0 -0.112,-10.2 -0.136,-21.901 -0.094,-32.095 0.284,-69.802 -0.143,-139.609 0.414,-209.408 C -48.095,40.282 -34.164,15.341 0,0"/>
+                        </g>
+                    </g>
+                </svg>
+                <h1 class="title">LMR</h1>
+            </section>
+            
+            <section class="nav-links-container">
+                <ul class="nav-links">
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#programacion">Programación</a></li>
+                    <li><a href="#biografia">Biografía</a></li>
+                    <li><a href="#contacto">Contáctanos</a></li>
+                </ul>
+            </section>
+            
+            <section class="user-section">
+                <!-- Aquí puedes agregar botones de login/registro -->
+            </section>
+        </nav>
+    </header>
+
+    <!-- Contenido adicional para mostrar el efecto del header -->
+    <main style="padding: 2rem; text-align: center;">
+        
+    </main>
+</body>
+</html>
